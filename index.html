@@ -24,6 +24,7 @@
 			<a class="brand" href="#top" aria-label="Home"><span class="prompt">~/</span>zachoco</a>
 			<nav aria-label="Sections">
 				<a href="#focus">Focus</a>
+				<a href="#detections">Detections</a>
 				<a href="#experience">Experience</a>
 				<a href="#contact">Contact</a>
 			</nav>
@@ -49,6 +50,10 @@
 				<a class="btn" href="https://www.linkedin.com/in/zachoco/" rel="noopener noreferrer">
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
 					LinkedIn
+				</a>
+				<a class="btn" href="https://github.com/zachoc3/detection-rules" rel="noopener noreferrer">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>
+					GitHub
 				</a>
 				<a class="btn" href="https://drive.google.com/file/d/1JZSpeyw0UZP7KH5wff23Zm-NwwL8mLHI/view?usp=sharing" rel="noopener noreferrer">
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
@@ -85,8 +90,29 @@
 			</div>
 		</section>
 
+		<section id="detections">
+			<h2><span class="idx">02</span>Detections</h2>
+			<p class="section-lead">Detection rules I publish as code: built from public attacker techniques, written to hold up in production.</p>
+			<a class="ticket" href="https://github.com/zachoc3/detection-rules/blob/main/kql/iis_worker_compile_then_unexpected_child.kql" rel="noopener noreferrer">
+				<div class="ticket-head">
+					<span class="ticket-id">DET-001</span>
+					<span class="sev"><span class="sev-dot" aria-hidden="true"></span>High / Medium</span>
+				</div>
+				<h3>IIS worker compiles ASP.NET code, then launches an unexpected process</h3>
+				<p>Ties an on-the-fly ASP.NET compile to whatever the same IIS worker launches in the next two minutes: the moment a web shell or exploit starts running commands.</p>
+				<ul class="tags">
+					<li>KQL</li>
+					<li>Sentinel · Defender XDR</li>
+					<li>T1190</li>
+					<li>T1505.003</li>
+				</ul>
+				<span class="ticket-foot">View rule →</span>
+			</a>
+			<p class="more"><a href="https://github.com/zachoc3/detection-rules" rel="noopener noreferrer">All detections on GitHub →</a></p>
+		</section>
+
 		<section id="about">
-			<h2><span class="idx">02</span>About</h2>
+			<h2><span class="idx">03</span>About</h2>
 			<div class="prose">
 				<p>
 					I started my career as a software developer, then spent years securing networks for hundreds of
@@ -103,7 +129,7 @@
 		</section>
 
 		<section id="experience">
-			<h2><span class="idx">03</span>Experience</h2>
+			<h2><span class="idx">04</span>Experience</h2>
 			<ol class="timeline">
 				<li class="current">
 					<p class="when">2026 — now</p>
@@ -133,7 +159,7 @@
 		</section>
 
 		<section id="credentials">
-			<h2><span class="idx">04</span>Credentials</h2>
+			<h2><span class="idx">05</span>Credentials</h2>
 			<div class="creds">
 				<div>
 					<h3>Certifications</h3>
@@ -161,7 +187,7 @@
 		</section>
 
 		<section id="contact">
-			<h2><span class="idx">05</span>Contact</h2>
+			<h2><span class="idx">06</span>Contact</h2>
 			<div class="contact-card">
 				<p class="contact-lead">Have a question, an opportunity, or just want to talk detection engineering? Send a message and I'll get back to you.</p>
 				<p id="contact-success" class="form-status form-status-success" role="status" hidden>Thanks, your message was sent.</p>

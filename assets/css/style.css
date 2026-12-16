@@ -234,6 +234,38 @@ section > h2 {
 .card h3 { margin-top: 16px; font-size: 1rem; font-weight: 600; }
 .card p { margin-top: 8px; color: var(--muted); font-size: 0.9375rem; }
 
+/* Detections */
+.section-lead { margin-bottom: 20px; color: var(--muted); }
+.ticket {
+	display: block;
+	padding: 22px;
+	border: 1px solid var(--line);
+	border-left: 4px solid var(--accent);
+	border-radius: var(--radius);
+	background: var(--surface);
+	color: var(--fg);
+	transition: border-color .2s, transform .2s;
+}
+.ticket:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); border-left-color: var(--accent); transform: translateY(-2px); }
+.ticket-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ticket-id, .sev, .ticket-foot { font-family: var(--mono); font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; }
+.ticket-id { color: var(--muted); }
+.sev { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); }
+.sev-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.ticket h3 { margin-top: 12px; font-size: 1.125rem; font-weight: 600; }
+.ticket p { margin-top: 8px; color: var(--muted); font-size: 0.9375rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.tags li {
+	padding: 3px 8px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	color: var(--muted);
+	font-family: var(--mono);
+	font-size: 0.75rem;
+}
+.ticket-foot { display: block; margin-top: 18px; color: var(--accent); }
+.more { margin-top: 16px; font-family: var(--mono); font-size: 0.8125rem; }
+
 /* Timeline */
 .timeline { list-style: none; margin: 0; padding: 0 0 0 28px; border-left: 1px solid var(--line); }
 .timeline li { position: relative; padding-bottom: 36px; }
@@ -334,4 +366,14 @@ footer {
 	.cards, .row { grid-template-columns: 1fr; }
 	section { padding-top: 64px; }
 	.contact-card { padding: 20px; }
+}
+
+@media (max-width: 520px) {
+	.topbar nav { gap: 12px; }
+	.topbar nav a { letter-spacing: .04em; }
+	.topbar nav a[href="#focus"] { display: none; }
+}
+
+@media (max-width: 380px) {
+	.topbar nav a[href="#experience"] { display: none; }
 }
