@@ -7,7 +7,8 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which:
 1. Signs in to AWS as `GitHubActionsZachocoDeployRole` using OpenID Connect, so no AWS keys are
    stored in GitHub.
 2. Syncs the repo to the bucket with `--delete`, so the bucket always matches `main`.
-   `.git/`, `.github/`, and Markdown files are not uploaded.
+   `.git/`, `.github/`, and `DEPLOY.md` are not uploaded. Excluded paths are also never deleted
+   from the bucket, so keep the exclusions to exact repo files rather than patterns like `*.md`.
 3. Invalidates the CloudFront cache so changes show up right away.
 
 It can also be run by hand from the **Actions** tab ("Deploy to AWS" → "Run workflow").
@@ -19,6 +20,19 @@ CloudFront adds security headers through the response headers policy
 Content-Security-Policy only allows scripts, styles, and fonts served from zachoco.com itself, so
 **inline `<script>` and `<style>` tags and `style="..."` attributes are blocked**. Put CSS in
 `assets/css/style.css` and any JavaScript in a separate `.js` file.
+
+The policy lives in AWS, not in this repo. This is the Content-Security-Policy value it should hold
+(`connect-src` must allow Web3Forms, or the contact form's background request is blocked):
+
+```
+default-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.web3forms.com; upgrade-insecure-requests; block-all-mixed-content
+```
+
+The policy should not send `X-XSS-Protection` (deprecated). If the contact form's background
+request is ever blocked, `assets/js/contact.js` falls back to a normal form post, so messages still
+arrive, but check the browser console for CSP errors after changing the policy.
+
+The distribution's default cache behavior should allow only `GET, HEAD` requests: the site is static.
 
 ## IAM role
 
