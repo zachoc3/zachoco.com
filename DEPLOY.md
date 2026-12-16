@@ -16,7 +16,7 @@ It can also be run by hand from the **Actions** tab ("Deploy to AWS" → "Run wo
 ## Security headers
 
 CloudFront adds security headers through the response headers policy
-`zachoco-security-headers-v3`, which is already attached to the distribution. Its
+`zachoco-security-headers-v1`, which is attached to the distribution. Its
 Content-Security-Policy only allows scripts, styles, and fonts served from zachoco.com itself, so
 **inline `<script>` and `<style>` tags and `style="..."` attributes are blocked**. Put CSS in
 `assets/css/style.css` and any JavaScript in a separate `.js` file.
