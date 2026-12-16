@@ -25,12 +25,23 @@
 		submit.disabled = true;
 		submit.textContent = "Sending…";
 
+		let response;
 		try {
-			const response = await fetch(form.action, {
+			response = await fetch(form.action, {
 				method: "POST",
 				body: new FormData(form),
 				headers: { Accept: "application/json" },
 			});
+		} catch {
+			// The request never got an answer: blocked by the browser (for example by the
+			// Content-Security-Policy) or a network failure. Fall back to a normal form post,
+			// which Web3Forms answers by redirecting back here with ?contact=sent.
+			// form.submit() does not fire this handler again.
+			form.submit();
+			return;
+		}
+
+		try {
 			const result = await response.json();
 			if (!result.success) throw new Error(result.message);
 			form.reset();
