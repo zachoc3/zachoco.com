@@ -5,19 +5,27 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Page not found — Zach O'Connor</title>
 	<meta name="robots" content="noindex">
-	<meta name="color-scheme" content="light dark">
-	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21.5' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EZO%3C/text%3E%3C/svg%3E">
+	<meta name="color-scheme" content="dark light">
+	<meta name="theme-color" content="#0a0c10">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Ctext x='16' y='21.5' font-family='ui-monospace,monospace' font-size='13' font-weight='700' fill='%233ddc84' text-anchor='middle'%3EZO%3C/text%3E%3C/svg%3E">
 	<link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="brand" href="/" aria-label="Home"><span class="prompt">~/</span>zachoco</a>
+		</div>
+	</header>
+
 	<main class="container">
-		<header class="intro">
+		<section class="hero">
+			<p class="status"><span class="pulse" aria-hidden="true"></span>404</p>
 			<h1>Page not found</h1>
-			<p class="lede">The page you're looking for doesn't exist.</p>
-			<nav class="links" aria-label="Home">
-				<a href="/">Back to zachoco.com</a>
-			</nav>
-		</header>
+			<p class="tagline">The page you're looking for doesn't exist or has moved.</p>
+			<div class="actions">
+				<a class="btn btn-primary" href="/">Back to zachoco.com</a>
+			</div>
+		</section>
 	</main>
 </body>
 </html>
