@@ -8,10 +8,10 @@
 	--fg: #ededed;
 	--muted: #8d8d94;
 	--line: #27272b;
-	--accent: #ff5a1f;
-	--accent-2: #ff8a3d;
-	--accent-ink: #170700;
-	--glow: rgba(255, 90, 31, 0.13);
+	--accent: #3ddc84;
+	--accent-2: #2dd4bf;
+	--accent-ink: #03200f;
+	--glow: rgba(61, 220, 132, 0.12);
 	--dot: rgba(255, 255, 255, 0.045);
 	--radius: 6px;
 	--mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
@@ -19,15 +19,15 @@
 
 @media (prefers-color-scheme: light) {
 	:root {
-		--bg: #f6f5f3;
+		--bg: #f5f7f6;
 		--surface: #ffffff;
 		--fg: #151515;
 		--muted: #5f5f66;
-		--line: #e2e0dc;
-		--accent: #d9480f;
-		--accent-2: #f76707;
+		--line: #dfe4e1;
+		--accent: #15803d;
+		--accent-2: #0f766e;
 		--accent-ink: #ffffff;
-		--glow: rgba(217, 72, 15, 0.09);
+		--glow: rgba(21, 128, 61, 0.09);
 		--dot: rgba(21, 21, 21, 0.06);
 	}
 }
