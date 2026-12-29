@@ -7,7 +7,11 @@ the move is finished, AWS serves zachoco.com.
 
 `wrangler.jsonc` deploys `public/` as Cloudflare Workers static assets (`npx wrangler deploy`).
 Security headers are in `public/_headers`. Keep them the same as the CloudFront policy below while
-both are in use. The domain is not attached yet.
+both are in use. Every push to `main` deploys here as well as to AWS.
+
+The route in `wrangler.jsonc` sends zachoco.com to the Worker while its DNS record is proxied (orange
+cloud) in Cloudflare. Setting the record to "DNS only" sends visitors back to CloudFront. A redirect
+rule in Cloudflare sends www.zachoco.com to zachoco.com.
 
 ## AWS
 
