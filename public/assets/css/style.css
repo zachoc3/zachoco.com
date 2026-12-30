@@ -308,7 +308,7 @@ section > h2 {
 /* Contact */
 .contact-card { padding: 28px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
 .contact-lead { color: var(--muted); }
-.contact-form { display: grid; gap: 16px; margin-top: 24px; }
+.contact-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field { display: grid; gap: 6px; }
 .field label { color: var(--muted); font-family: var(--mono); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }

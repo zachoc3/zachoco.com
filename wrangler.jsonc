@@ -1,11 +1,20 @@
 {
 	"name": "zachoco-com",
+	"main": "src/worker.mjs",
 	"compatibility_date": "2026-12-01",
 	"workers_dev": false,
 	"preview_urls": false,
 	// Cloudflare builds every pull request with `wrangler preview`, which fails without this block.
 	"previews": {},
-	"assets": { "directory": "./public", "not_found_handling": "404-page" },
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"run_worker_first": ["/api/*"]
+	},
+	// Contact form. The secrets TURNSTILE_SECRET and CONTACT_TO are set in the Cloudflare dashboard.
+	"send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["form@zachoco.com"] }],
+	"ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "9402", "simple": { "limit": 3, "period": 60 } }],
 	// Takes effect only while the zachoco.com DNS record is proxied (orange cloud) in Cloudflare.
 	"routes": [{ "pattern": "zachoco.com/*", "zone_name": "zachoco.com" }]
 }

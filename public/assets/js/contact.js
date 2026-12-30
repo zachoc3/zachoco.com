@@ -1,7 +1,7 @@
 "use strict";
 
 // Submits the contact form in the background so visitors stay on the page.
-// Without JavaScript the form still posts to Web3Forms, which redirects back with ?contact=sent.
+// Cloudflare Turnstile adds the hidden cf-turnstile-response field; src/worker.mjs checks it.
 (function () {
 	const form = document.getElementById("contact-form");
 	const submit = document.getElementById("contact-submit");
@@ -9,46 +9,45 @@
 	const error = document.getElementById("contact-error");
 	if (!form || !submit) return;
 
-	function show(type) {
+	// The standard check box is 300px wide, too wide for small phones. This runs before Turnstile loads.
+	const check = form.querySelector(".cf-turnstile");
+	if (check && form.clientWidth < 300) check.dataset.size = "compact";
+
+	const defaultError = error.textContent;
+
+	function show(type, message) {
 		success.hidden = type !== "success";
 		error.hidden = type !== "error";
-	}
-
-	if (new URLSearchParams(location.search).get("contact") === "sent") {
-		show("success");
-		history.replaceState(null, "", location.pathname + "#contact");
+		error.textContent = message || defaultError;
 	}
 
 	form.addEventListener("submit", async function (event) {
 		event.preventDefault();
 		show(null);
-		submit.disabled = true;
-		submit.textContent = "Sending…";
 
-		let response;
-		try {
-			response = await fetch(form.action, {
-				method: "POST",
-				body: new FormData(form),
-				headers: { Accept: "application/json" },
-			});
-		} catch {
-			// The request never got an answer: blocked by the browser (for example by the
-			// Content-Security-Policy) or a network failure. Fall back to a normal form post,
-			// which Web3Forms answers by redirecting back here with ?contact=sent.
-			// form.submit() does not fire this handler again.
-			form.submit();
+		const data = new FormData(form);
+		if (!data.get("cf-turnstile-response")) {
+			show("error", "The spam check hasn't finished. Wait a moment and try again.");
 			return;
 		}
 
+		submit.disabled = true;
+		submit.textContent = "Sending…";
 		try {
+			const response = await fetch(form.action, { method: "POST", body: data });
+			if (response.status === 429) {
+				show("error", "Too many tries. Please wait a minute and try again.");
+				return;
+			}
 			const result = await response.json();
-			if (!result.success) throw new Error(result.message);
+			if (!result.success) throw new Error("Not sent");
 			form.reset();
 			show("success");
 		} catch {
 			show("error");
 		} finally {
+			// Each check works once, so get a new one for the next try.
+			if (window.turnstile) window.turnstile.reset();
 			submit.disabled = false;
 			submit.textContent = "Send message";
 		}
