@@ -1,5 +1,5 @@
 // Handles POST /api/contact. Everything else is a static file from public/.
-// Setup (bindings, secrets) is described in DEPLOY.md. If any of it is missing, the form refuses
+// Setup (bindings, secrets) is described in README.md beside this file. If any of it is missing, the form refuses
 // messages rather than running without its checks.
 
 const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
